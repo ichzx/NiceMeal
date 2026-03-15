@@ -2,58 +2,30 @@ import SwiftUI
 
 struct DailySummaryHeroCard: View {
     let log: MealDayLog
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         NiceMealCardSurface(
             cornerRadius: NiceMealRadius.hero,
-            fill: NiceMealColor.elevated,
-            shadowOpacity: 0.04
+            fill: NiceMealColor.elevated
         ) {
-            Group {
-                if dynamicTypeSize.isAccessibilitySize {
-                    VStack(alignment: .leading, spacing: 18) {
-                        calorieHeader
+            VStack(alignment: .leading, spacing: 18) {
+                calorieHeader
 
-                        IngredientHaloView(
-                            mainIngredient: log.primaryIngredient,
-                            surroundingIngredients: log.surroundingIngredients,
-                            overflowCount: log.overflowIngredientCount
-                        )
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 132)
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(accessibilityIngredientSummary)
+                Text(daySummary)
+                    .font(NiceMealTypography.mealMeta)
+                    .foregroundStyle(.secondary)
 
-                        VStack(alignment: .leading, spacing: 12) {
-                            ForEach(log.summaryMacros) { macro in
-                                NiceMealMacroMeter(macro: macro)
-                            }
-                        }
+                VStack(alignment: .leading, spacing: 12) {
+                    ForEach(log.summaryMacros) { macro in
+                        NiceMealMacroMeter(macro: macro)
                     }
-                } else {
-                    VStack(alignment: .leading, spacing: 16) {
-                        calorieHeader
+                }
 
-                        HStack(alignment: .center, spacing: 16) {
-                            VStack(alignment: .leading, spacing: 12) {
-                                ForEach(log.summaryMacros) { macro in
-                                    NiceMealMacroMeter(macro: macro)
-                                }
-                            }
-                            .frame(maxWidth: .infinity, alignment: .topLeading)
-                            .layoutPriority(1)
-
-                            IngredientHaloView(
-                                mainIngredient: log.primaryIngredient,
-                                surroundingIngredients: log.surroundingIngredients,
-                                overflowCount: log.overflowIngredientCount
-                            )
-                            .frame(width: 116, height: 116)
-                            .accessibilityElement(children: .ignore)
-                            .accessibilityLabel(accessibilityIngredientSummary)
-                        }
-                    }
+                if !ingredientSummary.isEmpty {
+                    Text(ingredientSummary)
+                        .font(NiceMealTypography.chipLabel)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(2)
                 }
             }
             .padding(18)
@@ -61,26 +33,33 @@ struct DailySummaryHeroCard: View {
         .accessibilityElement(children: .contain)
     }
 
-    private var accessibilityIngredientSummary: String {
-        let names = log.featuredIngredients.prefix(5).map(\.name).joined(separator: ", ")
-        if names.isEmpty {
-            return "No ingredients recorded"
+    private var daySummary: String {
+        "\(log.mealCount) meals logged · \(log.ingredientCount) ingredients"
+    }
+
+    private var ingredientSummary: String {
+        let names = log.featuredIngredients.prefix(3).map(\.name)
+        guard !names.isEmpty else {
+            return ""
         }
-        return "Top ingredients: \(names)"
+
+        let overflow = log.featuredIngredients.count - names.count
+        let suffix = overflow > 0 ? " +\(overflow) more" : ""
+        return names.joined(separator: " · ") + suffix
     }
 
     private var calorieHeader: some View {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Text("~\(log.totalCalories)")
+        HStack(alignment: .firstTextBaseline, spacing: 10) {
+            Text("\(log.totalCalories)")
                 .font(NiceMealTypography.heroMetric)
                 .monospacedDigit()
 
             Text("kcal")
-                .font(.headline.weight(.medium))
+                .font(NiceMealTypography.supportingMetric)
                 .foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Estimated calories")
+        .accessibilityLabel("Total calories")
         .accessibilityValue("\(log.totalCalories) kilocalories")
     }
 }

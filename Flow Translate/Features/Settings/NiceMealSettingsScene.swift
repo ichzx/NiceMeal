@@ -1,27 +1,22 @@
 import SwiftUI
 
 struct NiceMealSettingsScene: View {
-    @AppStorage("niceMeal.showMacroHighlights") private var showMacroHighlights = true
-    @AppStorage("niceMeal.showIngredientEmoji") private var showIngredientEmoji = true
-    @AppStorage("niceMeal.useGentleHaptics") private var useGentleHaptics = true
-
     var body: some View {
         Form {
-            Section("Experience") {
-                Toggle("Show macro highlights", isOn: $showMacroHighlights)
-                Toggle("Show ingredient emoji", isOn: $showIngredientEmoji)
-                Toggle("Use gentle haptics", isOn: $useGentleHaptics)
+            Section("About NiceMeal") {
+                Text("NiceMeal keeps daily meal logging calm and easy to scan.")
+                Text("You can quickly review meals, timing, macros, and ingredients without extra clutter.")
             }
 
-            Section("Data") {
-                LabeledContent("Storage", value: "Local first")
-                LabeledContent("Design language", value: "Digest")
-                LabeledContent("Current phase", value: "Foundation + Home")
+            Section("App") {
+                LabeledContent("Home", value: "Daily summary")
+                LabeledContent("Storage", value: "On this device")
+                LabeledContent("Focus", value: "Meals, macros, ingredients")
             }
 
-            Section("About") {
-                LabeledContent("App", value: "NiceMeal")
-                LabeledContent("Build", value: "Phase 2")
+            Section("Preferences") {
+                Text("More preferences will appear here as meal logging grows.")
+                    .foregroundStyle(.secondary)
             }
         }
         .navigationTitle("Settings")

@@ -9,8 +9,7 @@ struct NiceMealSectionHeader: View {
         HStack(alignment: .firstTextBaseline) {
             Text(title)
                 .font(NiceMealTypography.sectionLabel)
-                .foregroundStyle(.secondary)
-                .textCase(.uppercase)
+                .foregroundStyle(.primary)
 
             Spacer(minLength: 0)
 

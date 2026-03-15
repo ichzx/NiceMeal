@@ -17,6 +17,7 @@ struct NiceMealMacroEditorRow: View {
                     HStack(spacing: 12) {
                         Stepper("", value: $value, in: 0...200, step: 2)
                             .labelsHidden()
+                            .accessibilityLabel("\(title) grams")
 
                         Text("\(value)g")
                             .font(.caption.weight(.semibold))
@@ -32,6 +33,7 @@ struct NiceMealMacroEditorRow: View {
 
                     Stepper("", value: $value, in: 0...200, step: 2)
                         .labelsHidden()
+                        .accessibilityLabel("\(title) grams")
 
                     Text("\(value)g")
                         .font(.caption.weight(.semibold))
@@ -54,8 +56,5 @@ struct NiceMealMacroEditorRow: View {
             }
             .frame(height: 6)
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(title)
-        .accessibilityValue("\(value) grams")
     }
 }

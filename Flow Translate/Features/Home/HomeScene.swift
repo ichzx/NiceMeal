@@ -82,12 +82,14 @@ struct HomeScene: View {
             }
         }
         .background(NiceMealColor.canvas.ignoresSafeArea())
-        .safeAreaInset(edge: .bottom, alignment: .trailing) {
-            NiceMealFloatingAddButton {
-                composerMode = .create(defaultDate: selectedDate)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    composerMode = .create(defaultDate: selectedDate)
+                } label: {
+                    Label("Add Meal", systemImage: "plus")
+                }
             }
-            .padding(.trailing, 24)
-            .padding(.bottom, 12)
         }
         .sheet(item: $composerMode) { mode in
             MealComposerView(store: store, mode: mode)

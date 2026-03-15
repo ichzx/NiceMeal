@@ -5,7 +5,7 @@ struct MealDayDigestCard: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        NiceMealCardSurface(shadowOpacity: 0.02) {
+        NiceMealCardSurface {
             VStack(alignment: .leading, spacing: 14) {
                 if dynamicTypeSize.isAccessibilitySize {
                     VStack(alignment: .leading, spacing: 12) {
@@ -22,39 +22,16 @@ struct MealDayDigestCard: View {
                     }
                 }
 
-                Group {
-                    if dynamicTypeSize.isAccessibilitySize {
-                        VStack(alignment: .leading, spacing: 8) {
-                            summaryPill(title: "Meals", value: "\(log.mealCount)")
-                            summaryPill(title: "Ingredients", value: "\(log.ingredientCount)")
-                        }
-                    } else {
-                        HStack(spacing: 10) {
-                            summaryPill(title: "Meals", value: "\(log.mealCount)")
-                            summaryPill(title: "Ingredients", value: "\(log.ingredientCount)")
-                        }
-                    }
-                }
+                Text(metadataSummary)
+                    .font(NiceMealTypography.mealMeta)
+                    .foregroundStyle(.secondary)
 
-                Group {
-                    if dynamicTypeSize.isAccessibilitySize {
-                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: 8)], spacing: 8) {
-                            ForEach(log.featuredIngredients.prefix(5)) { ingredient in
-                                NiceMealIngredientChip(ingredient: ingredient)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                            }
-                        }
-                    } else {
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 8) {
-                                ForEach(log.featuredIngredients.prefix(5)) { ingredient in
-                                    NiceMealIngredientChip(ingredient: ingredient)
-                                }
-                            }
-                        }
-                    }
+                if !ingredientSummary.isEmpty {
+                    Text(ingredientSummary)
+                        .font(NiceMealTypography.chipLabel)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2)
                 }
-                .accessibilityHidden(true)
             }
             .padding(18)
         }
@@ -63,40 +40,31 @@ struct MealDayDigestCard: View {
         .accessibilityHint("Opens this day")
     }
 
-    private func summaryPill(title: String, value: String) -> some View {
-        HStack(spacing: 6) {
-            Text(title)
-                .font(.caption.weight(.medium))
-                .foregroundStyle(.secondary)
-
-            Text(value)
-                .font(.caption.weight(.semibold))
-                .monospacedDigit()
-        }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 8)
-        .background(
-            Capsule(style: .continuous)
-                .fill(NiceMealColor.surfacePrimary)
-        )
+    private var summaryHeader: some View {
+        Text(log.date.formatted(.dateTime.month(.wide).day().weekday(.wide)))
+            .font(.headline.weight(.semibold))
+            .lineLimit(2)
     }
 
-    private var summaryHeader: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(log.date.formatted(.dateTime.month(.wide).day().weekday(.wide)))
-                .font(.headline.weight(.semibold))
-                .lineLimit(2)
+    private var metadataSummary: String {
+        "\(log.mealCount) meals · \(log.ingredientCount) ingredients · \(log.mealWindowText)"
+    }
 
-            Text(log.mealWindowText)
-                .font(.subheadline)
-                .foregroundStyle(.secondary)
+    private var ingredientSummary: String {
+        let names = log.featuredIngredients.prefix(3).map(\.name)
+        guard !names.isEmpty else {
+            return ""
         }
+
+        let overflow = log.featuredIngredients.count - names.count
+        let suffix = overflow > 0 ? " +\(overflow) more" : ""
+        return names.joined(separator: " · ") + suffix
     }
 
     private func calorieSummary(alignment: HorizontalAlignment) -> some View {
         VStack(alignment: alignment, spacing: 2) {
-            Text("~\(log.totalCalories)")
-                .font(.title3.weight(.bold))
+            Text("\(log.totalCalories)")
+                .font(NiceMealTypography.supportingMetric)
                 .monospacedDigit()
 
             Text("kcal")
@@ -106,6 +74,6 @@ struct MealDayDigestCard: View {
     }
 
     private var accessibilitySummary: String {
-        "\(log.date.formatted(.dateTime.month(.wide).day().weekday(.wide))), \(log.mealCount) meals, \(log.ingredientCount) ingredients, approximately \(log.totalCalories) kilocalories"
+        "\(log.date.formatted(.dateTime.month(.wide).day().weekday(.wide))), \(log.mealCount) meals, \(log.ingredientCount) ingredients, \(log.totalCalories) kilocalories"
     }
 }

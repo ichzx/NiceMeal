@@ -25,7 +25,6 @@ struct MealComposerView: View {
     let onComplete: ((MealComposerResult) -> Void)?
 
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     @State private var category: MealCategory
     @State private var recordedAt: Date
@@ -80,7 +79,6 @@ struct MealComposerView: View {
                     essentialsSection
                     macrosSection
                     ingredientsSection
-                    previewSection
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
@@ -203,14 +201,12 @@ struct MealComposerView: View {
         }
     }
 
-    private var previewSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            NiceMealSectionHeader(title: "Preview")
-
-            MealDigestCard(meal: draftMeal)
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityHint("Preview of the meal card")
+    private var parsedIngredients: [MealIngredient] {
+        ingredientsText
+            .split(separator: ",")
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+            .map { MealIngredient(name: $0, emoji: emoji(for: $0)) }
     }
 
     private var draftMeal: MealRecord {
@@ -229,14 +225,6 @@ struct MealComposerView: View {
             macros: macroValues,
             ingredients: parsedIngredients.isEmpty ? [.init(name: "Meal", emoji: "🍽️")] : parsedIngredients
         )
-    }
-
-    private var parsedIngredients: [MealIngredient] {
-        ingredientsText
-            .split(separator: ",")
-            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-            .filter { !$0.isEmpty }
-            .map { MealIngredient(name: $0, emoji: emoji(for: $0)) }
     }
 
     private var canSave: Bool {
@@ -276,8 +264,8 @@ struct MealComposerView: View {
     }
 
     private func macroShare(for value: Int) -> CGFloat {
-        let maxValue = max(carbs, fat, protein, 1)
-        return CGFloat(value) / CGFloat(maxValue)
+        let total = max(carbs + fat + protein, 1)
+        return CGFloat(value) / CGFloat(total)
     }
 
     private func emoji(for ingredient: String) -> String {

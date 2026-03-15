@@ -6,7 +6,7 @@ struct MealDigestCard: View {
 
     var body: some View {
         NiceMealCardSurface {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 14) {
                 if dynamicTypeSize.isAccessibilitySize {
                     VStack(alignment: .leading, spacing: 12) {
                         titleBlock
@@ -38,35 +38,18 @@ struct MealDigestCard: View {
                     }
                 }
 
-                ingredientSection
-                    .accessibilityHidden(true)
+                if !ingredientsSummary.isEmpty {
+                    Text(ingredientsSummary)
+                        .font(NiceMealTypography.chipLabel)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2)
+                }
             }
             .padding(20)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilitySummary)
         .accessibilityHint("Opens meal details")
-    }
-
-    private var ingredientSection: some View {
-        Group {
-            if dynamicTypeSize.isAccessibilitySize {
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 120), spacing: 8)], spacing: 8) {
-                    ForEach(meal.ingredients) { ingredient in
-                        NiceMealIngredientChip(ingredient: ingredient)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                }
-            } else {
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
-                        ForEach(meal.ingredients) { ingredient in
-                            NiceMealIngredientChip(ingredient: ingredient)
-                        }
-                    }
-                }
-            }
-        }
     }
 
     private var titleBlock: some View {
@@ -81,10 +64,21 @@ struct MealDigestCard: View {
         }
     }
 
+    private var ingredientsSummary: String {
+        let names = meal.ingredients.prefix(3).map(\.name)
+        guard !names.isEmpty else {
+            return ""
+        }
+
+        let overflow = meal.ingredients.count - names.count
+        let suffix = overflow > 0 ? " +\(overflow) more" : ""
+        return names.joined(separator: " · ") + suffix
+    }
+
     private func calorieBlock(alignment: HorizontalAlignment) -> some View {
         VStack(alignment: alignment, spacing: 2) {
             Text("\(meal.calories)")
-                .font(.title3.weight(.bold))
+                .font(NiceMealTypography.supportingMetric)
                 .monospacedDigit()
 
             Text("kcal")

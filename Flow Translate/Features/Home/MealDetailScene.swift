@@ -19,7 +19,7 @@ struct MealDetailScene: View {
             if let meal {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
-                        NiceMealCardSurface(cornerRadius: NiceMealRadius.hero, shadowOpacity: 0.04) {
+                        NiceMealCardSurface(cornerRadius: NiceMealRadius.hero) {
                             VStack(alignment: .leading, spacing: 18) {
                                 if dynamicTypeSize.isAccessibilitySize {
                                     VStack(alignment: .leading, spacing: 12) {

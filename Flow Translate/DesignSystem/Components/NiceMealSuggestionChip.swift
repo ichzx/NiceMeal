@@ -10,6 +10,7 @@ struct NiceMealSuggestionChip: View {
             .foregroundStyle(.primary)
             .padding(.horizontal, 10)
             .padding(.vertical, 8)
+            .frame(minHeight: 44)
             .background(
                 Capsule(style: .continuous)
                     .fill(NiceMealColor.surfacePrimary)

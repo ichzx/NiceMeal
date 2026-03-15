@@ -6,8 +6,8 @@ enum NiceMealColor {
     static let surfacePrimary = Color(uiColor: .secondarySystemGroupedBackground)
     static let surfaceSecondary = Color(uiColor: .tertiarySystemGroupedBackground)
     static let elevated = Color(uiColor: .systemBackground)
-    static let strokeSubtle = Color(uiColor: .separator.withAlphaComponent(0.12))
-    static let strokeStrong = Color(uiColor: .separator.withAlphaComponent(0.28))
+    static let strokeSubtle = Color(uiColor: .separator.withAlphaComponent(0.08))
+    static let strokeStrong = Color(uiColor: .separator.withAlphaComponent(0.18))
 
     static let accent = Color.dynamic(
         light: UIColor(red: 0.18, green: 0.53, blue: 0.39, alpha: 1),

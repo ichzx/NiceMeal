@@ -16,11 +16,7 @@ enum NiceMealPreviewData {
                         recordedAt: makeTime(on: date, hour: 8, minute: 0),
                         title: "Greek Yogurt Bowl",
                         calories: 340,
-                        macros: [
-                            .init(kind: .protein, grams: 22, share: 0.52),
-                            .init(kind: .carbs, grams: 28, share: 0.42),
-                            .init(kind: .fat, grams: 10, share: 0.22)
-                        ],
+                        macros: makeMacros(protein: 22, carbs: 28, fat: 10),
                         ingredients: [
                             .init(name: "Yogurt", emoji: "🥣"),
                             .init(name: "Berries", emoji: "🫐"),
@@ -32,11 +28,7 @@ enum NiceMealPreviewData {
                         recordedAt: makeTime(on: date, hour: 12, minute: 30),
                         title: "Chicken Salad Wrap",
                         calories: 520,
-                        macros: [
-                            .init(kind: .protein, grams: 31, share: 0.58),
-                            .init(kind: .carbs, grams: 37, share: 0.46),
-                            .init(kind: .fat, grams: 17, share: 0.30)
-                        ],
+                        macros: makeMacros(protein: 31, carbs: 37, fat: 17),
                         ingredients: [
                             .init(name: "Chicken", emoji: "🍗"),
                             .init(name: "Greens", emoji: "🥬"),
@@ -48,11 +40,7 @@ enum NiceMealPreviewData {
                         recordedAt: makeTime(on: date, hour: 18, minute: 45),
                         title: "Salmon Rice Bowl",
                         calories: 720,
-                        macros: [
-                            .init(kind: .protein, grams: 34, share: 0.60),
-                            .init(kind: .carbs, grams: 48, share: 0.52),
-                            .init(kind: .fat, grams: 22, share: 0.36)
-                        ],
+                        macros: makeMacros(protein: 34, carbs: 48, fat: 22),
                         ingredients: [
                             .init(name: "Salmon", emoji: "🍣"),
                             .init(name: "Rice", emoji: "🍚"),
@@ -70,11 +58,7 @@ enum NiceMealPreviewData {
                         recordedAt: makeTime(on: date, hour: 8, minute: 20),
                         title: "Avocado Toast",
                         calories: 420,
-                        macros: [
-                            .init(kind: .protein, grams: 18, share: 0.30),
-                            .init(kind: .carbs, grams: 42, share: 0.50),
-                            .init(kind: .fat, grams: 19, share: 0.34)
-                        ],
+                        macros: makeMacros(protein: 18, carbs: 42, fat: 19),
                         ingredients: [
                             .init(name: "Toast", emoji: "🍞"),
                             .init(name: "Avocado", emoji: "🥑"),
@@ -86,11 +70,7 @@ enum NiceMealPreviewData {
                         recordedAt: makeTime(on: date, hour: 15, minute: 10),
                         title: "Iced Donut Break",
                         calories: 360,
-                        macros: [
-                            .init(kind: .protein, grams: 4, share: 0.12),
-                            .init(kind: .carbs, grams: 46, share: 0.60),
-                            .init(kind: .fat, grams: 16, share: 0.28)
-                        ],
+                        macros: makeMacros(protein: 4, carbs: 46, fat: 16),
                         ingredients: [
                             .init(name: "Donut", emoji: "🍩"),
                             .init(name: "Icing", emoji: "🍬"),
@@ -102,11 +82,7 @@ enum NiceMealPreviewData {
                         recordedAt: makeTime(on: date, hour: 19, minute: 0),
                         title: "Chicken Grain Bowl",
                         calories: 960,
-                        macros: [
-                            .init(kind: .protein, grams: 39, share: 0.62),
-                            .init(kind: .carbs, grams: 54, share: 0.56),
-                            .init(kind: .fat, grams: 28, share: 0.38)
-                        ],
+                        macros: makeMacros(protein: 39, carbs: 54, fat: 28),
                         ingredients: [
                             .init(name: "Chicken", emoji: "🍗"),
                             .init(name: "Grains", emoji: "🌾"),
@@ -124,11 +100,7 @@ enum NiceMealPreviewData {
                         recordedAt: makeTime(on: date, hour: 7, minute: 50),
                         title: "Apple Cinnamon Oats",
                         calories: 390,
-                        macros: [
-                            .init(kind: .protein, grams: 16, share: 0.28),
-                            .init(kind: .carbs, grams: 48, share: 0.58),
-                            .init(kind: .fat, grams: 11, share: 0.22)
-                        ],
+                        macros: makeMacros(protein: 16, carbs: 48, fat: 11),
                         ingredients: [
                             .init(name: "Oats", emoji: "🥣"),
                             .init(name: "Apple", emoji: "🍎"),
@@ -140,11 +112,7 @@ enum NiceMealPreviewData {
                         recordedAt: makeTime(on: date, hour: 12, minute: 10),
                         title: "Turkey Sandwich",
                         calories: 510,
-                        macros: [
-                            .init(kind: .protein, grams: 27, share: 0.48),
-                            .init(kind: .carbs, grams: 43, share: 0.54),
-                            .init(kind: .fat, grams: 18, share: 0.30)
-                        ],
+                        macros: makeMacros(protein: 27, carbs: 43, fat: 18),
                         ingredients: [
                             .init(name: "Turkey", emoji: "🍗"),
                             .init(name: "Bread", emoji: "🍞"),
@@ -156,11 +124,7 @@ enum NiceMealPreviewData {
                         recordedAt: makeTime(on: date, hour: 18, minute: 30),
                         title: "Tofu Veggie Stir-Fry",
                         calories: 760,
-                        macros: [
-                            .init(kind: .protein, grams: 29, share: 0.50),
-                            .init(kind: .carbs, grams: 51, share: 0.54),
-                            .init(kind: .fat, grams: 24, share: 0.34)
-                        ],
+                        macros: makeMacros(protein: 29, carbs: 51, fat: 24),
                         ingredients: [
                             .init(name: "Tofu", emoji: "🧈"),
                             .init(name: "Veggies", emoji: "🥦"),
@@ -176,5 +140,15 @@ enum NiceMealPreviewData {
         let calendar = Calendar.current
         let start = calendar.startOfDay(for: date)
         return calendar.date(bySettingHour: hour, minute: minute, second: 0, of: start) ?? start
+    }
+
+    private static func makeMacros(protein: Int, carbs: Int, fat: Int) -> [MealMacro] {
+        let total = max(protein + carbs + fat, 1)
+
+        return [
+            .init(kind: .protein, grams: protein, share: CGFloat(protein) / CGFloat(total)),
+            .init(kind: .carbs, grams: carbs, share: CGFloat(carbs) / CGFloat(total)),
+            .init(kind: .fat, grams: fat, share: CGFloat(fat) / CGFloat(total))
+        ]
     }
 }

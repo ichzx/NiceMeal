@@ -33,12 +33,12 @@ struct MealDayLog: Identifiable, Hashable {
     }
 
     var summaryMacros: [MealMacro] {
-        let maxValue = max(totalCarbs, totalFat, totalProtein, 1)
+        let total = max(totalCarbs + totalFat + totalProtein, 1)
 
         return [
-            MealMacro(kind: .carbs, grams: totalCarbs, share: CGFloat(totalCarbs) / CGFloat(maxValue)),
-            MealMacro(kind: .fat, grams: totalFat, share: CGFloat(totalFat) / CGFloat(maxValue)),
-            MealMacro(kind: .protein, grams: totalProtein, share: CGFloat(totalProtein) / CGFloat(maxValue))
+            MealMacro(kind: .carbs, grams: totalCarbs, share: CGFloat(totalCarbs) / CGFloat(total)),
+            MealMacro(kind: .fat, grams: totalFat, share: CGFloat(totalFat) / CGFloat(total)),
+            MealMacro(kind: .protein, grams: totalProtein, share: CGFloat(totalProtein) / CGFloat(total))
         ]
     }
 

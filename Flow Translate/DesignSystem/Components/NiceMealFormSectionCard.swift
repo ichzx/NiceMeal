@@ -16,7 +16,7 @@ struct NiceMealFormSectionCard<Content: View>: View {
     }
 
     var body: some View {
-        NiceMealCardSurface(cornerRadius: NiceMealRadius.hero, shadowOpacity: 0.02) {
+        NiceMealCardSurface(cornerRadius: NiceMealRadius.hero) {
             VStack(alignment: .leading, spacing: spacing) {
                 NiceMealSectionHeader(title: title)
                 content

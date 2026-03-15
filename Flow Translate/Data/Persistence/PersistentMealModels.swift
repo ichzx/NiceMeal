@@ -114,7 +114,7 @@ extension PersistentMealRecord {
 
     var domainModel: MealRecord {
         let orderedMacros = macros.sorted { $0.sortOrder < $1.sortOrder }
-        let maxGrams = max(orderedMacros.map(\.grams).max() ?? 1, 1)
+        let totalGrams = max(orderedMacros.reduce(0) { $0 + $1.grams }, 1)
 
         return MealRecord(
             id: id,
@@ -127,7 +127,7 @@ extension PersistentMealRecord {
                     id: macro.id,
                     kind: MacroKind(rawValue: macro.kindRawValue) ?? .carbs,
                     grams: macro.grams,
-                    share: CGFloat(macro.grams) / CGFloat(maxGrams)
+                    share: CGFloat(macro.grams) / CGFloat(totalGrams)
                 )
             },
             ingredients: ingredients
