@@ -26,6 +26,7 @@ final class CameraSessionController: NSObject, ObservableObject, @unchecked Send
     let session = AVCaptureSession()
 
     @Published private(set) var isCapturing = false
+    @Published private(set) var isReadyToCapture = false
 
     private let photoOutput = AVCapturePhotoOutput()
     private let sessionQueue = DispatchQueue(label: "com.nicemeal.camera.session")
@@ -61,10 +62,18 @@ final class CameraSessionController: NSObject, ObservableObject, @unchecked Send
         sessionQueue.async { [self] in
             guard !session.isRunning else { return }
             session.startRunning()
+
+            DispatchQueue.main.async {
+                self.isReadyToCapture = self.session.isRunning
+            }
         }
     }
 
     func stopSession() {
+        DispatchQueue.main.async {
+            self.isReadyToCapture = false
+        }
+
         sessionQueue.async { [self] in
             guard session.isRunning else { return }
             session.stopRunning()
@@ -87,11 +96,18 @@ final class CameraSessionController: NSObject, ObservableObject, @unchecked Send
                 return
             }
 
+            guard session.isRunning else {
+                DispatchQueue.main.async {
+                    completion(.failure(CameraSessionError.captureFailed))
+                }
+                return
+            }
+
             isCaptureInFlight = true
             captureHandler = completion
 
             let settings = AVCapturePhotoSettings()
-            settings.photoQualityPrioritization = .quality
+            settings.photoQualityPrioritization = photoOutput.maxPhotoQualityPrioritization
 
             DispatchQueue.main.async {
                 self.isCapturing = true
@@ -148,6 +164,7 @@ final class CameraSessionController: NSObject, ObservableObject, @unchecked Send
 
         session.addInput(input)
         session.addOutput(photoOutput)
+        photoOutput.maxPhotoQualityPrioritization = .quality
     }
 
     private func finishCapture(with result: Result<UIImage, Error>) {

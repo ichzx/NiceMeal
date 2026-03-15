@@ -29,6 +29,8 @@ final class MealCaptureViewModel: ObservableObject {
     @Published private(set) var phase: Phase = .camera
     @Published private(set) var capturedImage: UIImage?
     @Published private(set) var errorState: ErrorState?
+    @Published private(set) var isCameraReady = false
+    @Published private(set) var isCaptureInProgress = false
     @Published var draft = MealDraft(defaultDate: Date())
 
     let cameraController = CameraSessionController()
@@ -37,10 +39,25 @@ final class MealCaptureViewModel: ObservableObject {
     private let recognitionService: any MealRecognitionService
     private var captureTask: Task<Void, Never>?
     private var hasPreparedCamera = false
+    private var cancellables = Set<AnyCancellable>()
 
     init(store: MealLogStore, recognitionService: any MealRecognitionService) {
         self.store = store
         self.recognitionService = recognitionService
+
+        cameraController.$isReadyToCapture
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] in
+                self?.isCameraReady = $0
+            }
+            .store(in: &cancellables)
+
+        cameraController.$isCapturing
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] in
+                self?.isCaptureInProgress = $0
+            }
+            .store(in: &cancellables)
     }
 
     func prepareCameraIfNeeded() async {
@@ -60,7 +77,7 @@ final class MealCaptureViewModel: ObservableObject {
     }
 
     func captureMeal() {
-        guard phase == .camera else { return }
+        guard phase == .camera, isCameraReady, !isCaptureInProgress else { return }
 
         captureTask?.cancel()
         captureTask = Task { [weak self] in

@@ -14,5 +14,9 @@ struct NiceMealSuggestionChip: View {
                 Capsule(style: .continuous)
                     .fill(NiceMealColor.surfacePrimary)
             )
+            .overlay(
+                Capsule(style: .continuous)
+                    .stroke(NiceMealColor.strokeSubtle, lineWidth: 1)
+            )
     }
 }

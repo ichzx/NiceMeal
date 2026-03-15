@@ -4,33 +4,38 @@ struct MealDraftEditorSections: View {
     @Binding var draft: MealDraft
     var showsPreview: Bool = true
 
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             essentialsSection
             macrosSection
             ingredientsSection
-
-            if showsPreview {
-                previewSection
-            }
         }
+		.padding()
     }
 
     private var essentialsSection: some View {
         NiceMealFormSectionCard(title: "Essentials", spacing: 16) {
             VStack(alignment: .leading, spacing: 16) {
-                Picker("Category", selection: $draft.category) {
-                    ForEach(MealCategory.allCases) { category in
-                        Text(category.title).tag(category)
+                if usesCompactEditorLayout {
+                    compactCategoryPicker
+                    compactRecordedAtSection
+                } else {
+                    Picker("Category", selection: $draft.category) {
+                        ForEach(MealCategory.allCases) { category in
+                            Text(category.title).tag(category)
+                        }
                     }
-                }
-                .pickerStyle(.segmented)
+                    .pickerStyle(.segmented)
 
-                DatePicker(
-                    "Time",
-                    selection: $draft.recordedAt,
-                    displayedComponents: [.date, .hourAndMinute]
-                )
+                    DatePicker(
+                        "Time",
+                        selection: $draft.recordedAt,
+                        displayedComponents: [.date, .hourAndMinute]
+                    )
+                }
 
                 TextField("Meal title", text: $draft.title)
                     .textInputAutocapitalization(.words)
@@ -94,5 +99,89 @@ struct MealDraftEditorSections: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityHint("Preview of the meal card")
+    }
+
+    private var usesCompactEditorLayout: Bool {
+        !showsPreview || horizontalSizeClass == .compact || dynamicTypeSize.isAccessibilitySize
+    }
+
+    private var compactCategoryPicker: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Category")
+                .font(.subheadline.weight(.medium))
+
+            LazyVGrid(
+                columns: [
+                    GridItem(.flexible(), spacing: 10),
+                    GridItem(.flexible(), spacing: 10)
+                ],
+                spacing: 10
+            ) {
+                ForEach(MealCategory.allCases) { category in
+                    Button {
+                        draft.category = category
+                    } label: {
+                        Text(category.title)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(category == draft.category ? NiceMealColor.accent : .primary)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 12)
+                            .background(
+                                RoundedRectangle(cornerRadius: NiceMealRadius.card, style: .continuous)
+                                    .fill(category == draft.category ? NiceMealColor.accentSoft : NiceMealColor.surfacePrimary)
+                            )
+                            .overlay(
+                                RoundedRectangle(cornerRadius: NiceMealRadius.card, style: .continuous)
+                                    .stroke(
+                                        category == draft.category ? NiceMealColor.accentBorder : NiceMealColor.strokeSubtle,
+                                        lineWidth: 1
+                                    )
+                            )
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private var compactRecordedAtSection: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            compactPickerRow(title: "Date") {
+                DatePicker(
+                    "Date",
+                    selection: $draft.recordedAt,
+                    displayedComponents: .date
+                )
+                .labelsHidden()
+                .datePickerStyle(.compact)
+            }
+
+            compactPickerRow(title: "Time") {
+                DatePicker(
+                    "Time",
+                    selection: $draft.recordedAt,
+                    displayedComponents: .hourAndMinute
+                )
+                .labelsHidden()
+                .datePickerStyle(.compact)
+            }
+        }
+    }
+
+    private func compactPickerRow<PickerContent: View>(
+        title: String,
+        @ViewBuilder picker: () -> PickerContent
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title)
+                .font(.subheadline.weight(.medium))
+
+            HStack {
+                picker()
+                    .tint(NiceMealColor.accent)
+
+                Spacer(minLength: 0)
+            }
+        }
     }
 }

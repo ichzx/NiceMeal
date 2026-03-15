@@ -11,7 +11,7 @@ enum NiceMealSpacing {
 }
 
 enum NiceMealRadius {
-    static let capsule: CGFloat = 18
-    static let card: CGFloat = 24
-    static let hero: CGFloat = 28
+    static let capsule: CGFloat = 16
+    static let card: CGFloat = 20
+    static let hero: CGFloat = 24
 }

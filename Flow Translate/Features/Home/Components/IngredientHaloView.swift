@@ -50,7 +50,11 @@ struct IngredientHaloView: View {
                         .padding(.vertical, 6)
                         .background(
                             Capsule(style: .continuous)
-                                .fill(NiceMealColor.elevated.opacity(0.96))
+                                .fill(NiceMealColor.elevated)
+                        )
+                        .overlay(
+                            Capsule(style: .continuous)
+                                .stroke(NiceMealColor.strokeSubtle, lineWidth: 1)
                         )
                         .position(x: proxy.size.width * 0.78, y: proxy.size.height * 0.84)
                         .accessibilityHidden(true)
@@ -84,7 +88,7 @@ private struct IngredientOrb: View {
     var body: some View {
         ZStack {
             Circle()
-                .fill(NiceMealColor.elevated)
+                .fill(NiceMealColor.surfacePrimary)
                 .overlay(
                     Circle()
                         .stroke(NiceMealColor.strokeSubtle, lineWidth: 1)
@@ -96,7 +100,6 @@ private struct IngredientOrb: View {
                 .accessibilityHidden(true)
         }
         .rotationEffect(.degrees(rotation))
-        .shadow(color: .black.opacity(0.06), radius: 10, x: 0, y: 5)
         .accessibilityHidden(true)
     }
 }

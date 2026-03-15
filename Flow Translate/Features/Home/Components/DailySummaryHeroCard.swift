@@ -7,8 +7,7 @@ struct DailySummaryHeroCard: View {
     var body: some View {
         NiceMealCardSurface(
             cornerRadius: NiceMealRadius.hero,
-            fill: NiceMealColor.elevated,
-            shadowOpacity: 0.04
+            fill: NiceMealColor.elevated
         ) {
             Group {
                 if dynamicTypeSize.isAccessibilitySize {

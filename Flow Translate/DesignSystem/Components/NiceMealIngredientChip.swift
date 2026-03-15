@@ -18,7 +18,11 @@ struct NiceMealIngredientChip: View {
         .padding(.vertical, 8)
         .background(
             Capsule(style: .continuous)
-                .fill(NiceMealColor.surfaceSecondary)
+                .fill(NiceMealColor.surfacePrimary)
+        )
+        .overlay(
+            Capsule(style: .continuous)
+                .stroke(NiceMealColor.strokeSubtle, lineWidth: 1)
         )
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(ingredient.name)

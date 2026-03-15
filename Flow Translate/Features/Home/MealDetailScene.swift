@@ -19,7 +19,7 @@ struct MealDetailScene: View {
             if let meal {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
-                        NiceMealCardSurface(cornerRadius: NiceMealRadius.hero, shadowOpacity: 0.04) {
+                        NiceMealCardSurface(cornerRadius: NiceMealRadius.hero) {
                             VStack(alignment: .leading, spacing: 18) {
                                 if dynamicTypeSize.isAccessibilitySize {
                                     VStack(alignment: .leading, spacing: 12) {
@@ -132,7 +132,7 @@ struct MealDetailScene: View {
     private func ingredientGrid(for meal: MealRecord) -> some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 110), spacing: 12)], spacing: 12) {
             ForEach(meal.ingredients) { ingredient in
-                NiceMealCardSurface(fill: NiceMealColor.surfacePrimary) {
+                NiceMealCardSurface(fill: NiceMealColor.surfaceSecondary) {
                     VStack(alignment: .leading, spacing: 10) {
                         Text(ingredient.emoji)
                             .font(.largeTitle)

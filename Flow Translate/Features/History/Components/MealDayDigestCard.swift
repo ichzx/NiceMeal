@@ -5,7 +5,7 @@ struct MealDayDigestCard: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        NiceMealCardSurface(shadowOpacity: 0.02) {
+        NiceMealCardSurface {
             VStack(alignment: .leading, spacing: 14) {
                 if dynamicTypeSize.isAccessibilitySize {
                     VStack(alignment: .leading, spacing: 12) {
@@ -78,6 +78,10 @@ struct MealDayDigestCard: View {
         .background(
             Capsule(style: .continuous)
                 .fill(NiceMealColor.surfacePrimary)
+        )
+        .overlay(
+            Capsule(style: .continuous)
+                .stroke(NiceMealColor.strokeSubtle, lineWidth: 1)
         )
     }
 

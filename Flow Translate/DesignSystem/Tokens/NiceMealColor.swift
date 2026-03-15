@@ -2,12 +2,30 @@ import SwiftUI
 import UIKit
 
 enum NiceMealColor {
-    static let canvas = Color(uiColor: .systemGroupedBackground)
-    static let surfacePrimary = Color(uiColor: .secondarySystemGroupedBackground)
-    static let surfaceSecondary = Color(uiColor: .tertiarySystemGroupedBackground)
-    static let elevated = Color(uiColor: .systemBackground)
-    static let strokeSubtle = Color(uiColor: .separator.withAlphaComponent(0.12))
-    static let strokeStrong = Color(uiColor: .separator.withAlphaComponent(0.28))
+    static let canvas = Color.dynamic(
+        light: UIColor(red: 0.965, green: 0.977, blue: 0.968, alpha: 1),
+        dark: UIColor(red: 0.10, green: 0.12, blue: 0.11, alpha: 1)
+    )
+    static let surfacePrimary = Color.dynamic(
+        light: UIColor(red: 0.978, green: 0.988, blue: 0.980, alpha: 1),
+        dark: UIColor(red: 0.14, green: 0.16, blue: 0.15, alpha: 1)
+    )
+    static let surfaceSecondary = Color.dynamic(
+        light: UIColor(red: 0.953, green: 0.967, blue: 0.956, alpha: 1),
+        dark: UIColor(red: 0.12, green: 0.14, blue: 0.13, alpha: 1)
+    )
+    static let elevated = Color.dynamic(
+        light: UIColor(red: 0.992, green: 0.997, blue: 0.993, alpha: 1),
+        dark: UIColor(red: 0.17, green: 0.19, blue: 0.18, alpha: 1)
+    )
+    static let strokeSubtle = Color.dynamic(
+        light: UIColor(red: 0.55, green: 0.62, blue: 0.57, alpha: 0.12),
+        dark: UIColor(red: 0.44, green: 0.51, blue: 0.47, alpha: 0.30)
+    )
+    static let strokeStrong = Color.dynamic(
+        light: UIColor(red: 0.48, green: 0.56, blue: 0.51, alpha: 0.20),
+        dark: UIColor(red: 0.53, green: 0.61, blue: 0.57, alpha: 0.40)
+    )
 
     static let accent = Color.dynamic(
         light: UIColor(red: 0.18, green: 0.53, blue: 0.39, alpha: 1),

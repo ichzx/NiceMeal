@@ -3,18 +3,21 @@ import SwiftUI
 struct NiceMealCardSurface<Content: View>: View {
     let cornerRadius: CGFloat
     let fill: Color
-    let shadowOpacity: Double
+    let stroke: Color
+    let lineWidth: CGFloat
     @ViewBuilder let content: Content
 
     init(
         cornerRadius: CGFloat = NiceMealRadius.card,
         fill: Color = NiceMealColor.elevated,
-        shadowOpacity: Double = 0,
+        stroke: Color = NiceMealColor.strokeSubtle,
+        lineWidth: CGFloat = 1,
         @ViewBuilder content: () -> Content
     ) {
         self.cornerRadius = cornerRadius
         self.fill = fill
-        self.shadowOpacity = shadowOpacity
+        self.stroke = stroke
+        self.lineWidth = lineWidth
         self.content = content()
     }
 
@@ -26,8 +29,7 @@ struct NiceMealCardSurface<Content: View>: View {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                    .stroke(NiceMealColor.strokeSubtle, lineWidth: 1)
+                    .stroke(stroke, lineWidth: lineWidth)
             )
-            .shadow(color: .black.opacity(shadowOpacity), radius: 12, x: 0, y: 6)
     }
 }

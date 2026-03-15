@@ -67,7 +67,10 @@ struct NiceMealTransientBanner: View {
             Capsule(style: .continuous)
                 .fill(NiceMealColor.accent)
         )
-        .shadow(color: .black.opacity(0.12), radius: 12, x: 0, y: 8)
+        .overlay(
+            Capsule(style: .continuous)
+                .stroke(NiceMealColor.accentBorder, lineWidth: 1)
+        )
         .accessibilityElement(children: .combine)
         .accessibilityLabel(message.title)
     }
