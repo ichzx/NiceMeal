@@ -3,15 +3,16 @@ import SwiftUI
 
 struct HomeScene: View {
     @ObservedObject var store: MealLogStore
+    let onAddMeal: () -> Void
     @State private var selectedDate = Calendar.current.startOfDay(for: Date())
-    @State private var composerMode: MealComposerMode?
     @State private var lastHandledMutationID: UUID?
     @State private var feedbackTrigger = 0
     @StateObject private var bannerController = NiceMealBannerController()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    init(store: MealLogStore) {
+    init(store: MealLogStore, onAddMeal: @escaping () -> Void) {
         self.store = store
+        self.onAddMeal = onAddMeal
     }
 
     var body: some View {
@@ -41,7 +42,7 @@ struct HomeScene: View {
                                 Text("Start logging meals for \(selectedDate.niceMealHeadline()).")
                             } actions: {
                                 Button("Add Meal") {
-                                    composerMode = .create(defaultDate: selectedDate)
+                                    onAddMeal()
                                 }
                             }
                             .frame(maxWidth: .infinity)
@@ -82,16 +83,6 @@ struct HomeScene: View {
             }
         }
         .background(NiceMealColor.canvas.ignoresSafeArea())
-        .safeAreaInset(edge: .bottom, alignment: .trailing) {
-            NiceMealFloatingAddButton {
-                composerMode = .create(defaultDate: selectedDate)
-            }
-            .padding(.trailing, 24)
-            .padding(.bottom, 12)
-        }
-        .sheet(item: $composerMode) { mode in
-            MealComposerView(store: store, mode: mode)
-        }
         .niceMealBannerOverlay(using: bannerController)
         .sensoryFeedback(.success, trigger: feedbackTrigger)
         .onReceive(store.$latestMutation.compactMap { $0 }) { mutation in
@@ -128,7 +119,7 @@ struct HomeScene: View {
 struct HomeScene_Previews: PreviewProvider {
     static var previews: some View {
         NavigationStack {
-            HomeScene(store: MealLogStore())
+            HomeScene(store: MealLogStore(), onAddMeal: {})
         }
     }
 }
